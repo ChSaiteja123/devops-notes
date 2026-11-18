@@ -1,0 +1,10 @@
+---
+- name: Display selected local host facts
+  hosts: local
+  gather_facts: true
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Display a small selection of gathered facts
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts.hostname }} / {{ ansible_facts.distribution | default('unknown') }} / {{ ansible_facts.architecture }}"

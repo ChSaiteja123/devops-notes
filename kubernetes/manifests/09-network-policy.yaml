@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: learning-web-ingress
+  namespace: devops-learning
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: learning-web
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/role: frontend
+      ports:
+        - protocol: TCP
+          port: 80

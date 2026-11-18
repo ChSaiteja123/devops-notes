@@ -1,0 +1,8 @@
+# Example: Environment interpolation with safe defaults
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18083:80"
+    environment:
+      APP_ENV: ${APP_ENV:-local}

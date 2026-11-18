@@ -1,0 +1,8 @@
+# Example: Read-only static file bind mount
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18125:80"
+    volumes:
+      - ./assets/index.html:/usr/share/nginx/html/index.html:ro

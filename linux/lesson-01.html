@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux Lesson 1: Linux system layers | DevOps Notes</title>
+    <meta name="description" content="Build a mental model of the kernel, user space, shell, processes, and files." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a class="active" href="index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Linux • Lesson 1 of 10</p>
+        <h1>Linux system layers</h1>
+        <p>Build a mental model of the kernel, user space, shell, processes, and files.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Concept</h2>
+            <p>The kernel manages resources and devices. User-space programs request kernel services; a shell starts programs and connects their input and output.</p>
+          </div>
+          <div class="section-block expert-box">
+            <h2>Expert lens</h2>
+            <p>A shell is a user-space program that starts processes and connects file descriptors; the kernel mediates system calls and resource access. Commands such as <code>uname</code> and <code>$SHELL</code> report different layers.</p>
+            <p>As you practice, distinguish what the tool guarantees from what still depends on configuration, permissions, environment, and human review.</p>
+          </div>
+          <div class="section-block">
+            <h2>Example</h2>
+            <pre class="code-block">uname -a
+whoami
+printf &#x27;shell=%s\n&#x27; &quot;$SHELL&quot;</pre>
+          </div>
+          <div class="section-block">
+            <h2>Practice task</h2>
+            <p>Run the commands in a local Linux or WSL shell and identify which report kernel, user, and shell information.</p>
+          </div>
+          <div class="section-block">
+            <h2>Evidence and extension</h2>
+            <p>Capture the command or configuration you used, the observed result, and one failure you ruled out. Extend the exercise with a second valid input or a controlled failure in a local or isolated, authorized sandbox; avoid production and unplanned cloud spend.</p>
+          </div>
+          <div class="note-box"><strong>Checkpoint:</strong> What role does the kernel play when a program reads a file?</div>
+          <div class="section-block source-list">
+            <h2>Primary sources</h2>
+            <p>These official references provide the deeper specifications and operational guidance behind this lesson. Check version-specific pages before applying examples to a real environment.</p>
+            <ul>
+              <li><a href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener noreferrer">Bash Reference Manual</a></li>
+              <li><a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener noreferrer">Linux path resolution</a></li>
+              <li><a href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener noreferrer">Linux namespaces</a></li>
+              <li><a href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener noreferrer">Linux cgroup v2</a></li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a class="button ghost" href="index.html">← Linux home</a>
+            <a class="button primary" href="lesson-02.html">Next lesson →</a>
+          </div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Study loop</h3>
+          <ul class="tools-list">
+            <li>Read the concept</li>
+            <li>Type and run the example</li>
+            <li>Change one thing</li>
+            <li>Record result and errors</li>
+            <li>Commit your practice</li>
+          </ul>
+          <div class="section-block">
+            <h3>Safety</h3>
+            <p>Use a local lab and data you own. Review targets and permissions before any remote or cloud action.</p>
+            <a class="button ghost" href="index.html">All Linux lessons</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Linux • Lesson 1</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# Example: Configure DNS search suffix
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18114:80"
+    dns_search:
+      - example.test

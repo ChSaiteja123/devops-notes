@@ -1,0 +1,11 @@
+# Example: Redis with a named data volume
+services:
+  cache:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:18128:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+volumes:
+  redis-data:

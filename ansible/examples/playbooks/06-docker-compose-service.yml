@@ -1,0 +1,11 @@
+---
+- name: Run the local learning web service with Docker Compose
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Build and start the local demo service
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}/../../../docker/examples"
+        state: present
+        wait: true
+        wait_timeout: 60

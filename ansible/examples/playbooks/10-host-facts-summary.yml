@@ -1,0 +1,12 @@
+---
+- name: Report a small set of local host facts
+  hosts: local
+  gather_facts: true
+  tasks:
+    - name: Show selected facts without dumping the full fact set
+      ansible.builtin.debug:
+        msg:
+          hostname: "{{ ansible_facts.hostname }}"
+          distribution: "{{ ansible_facts.distribution | default('unknown') }}"
+          architecture: "{{ ansible_facts.architecture | default('unknown') }}"
+          processor_count: "{{ ansible_facts.processor_count | default('unknown') }}"

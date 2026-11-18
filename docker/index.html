@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker: Beginner to Advanced | DevOps Notes</title>
+    <meta name="description" content="Learn Docker images, containers, Compose, health checks, and container security with safe local exercises." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container nav-wrap"><div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div><nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a class="active" href="index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav></div></header>
+    <main class="container">
+      <section class="page-header"><p class="eyebrow accent">Learning path 02</p><h1>Docker: package and run an application</h1><p>Build locally, inspect the container, then improve security and repeatability. Do not put credentials in an image or Dockerfile.</p></section>
+      <section class="content-grid"><div class="content-panel">
+        <div class="section-block"><h2>Build-to-run flow</h2><div class="diagram-wrap"><svg viewBox="0 0 760 170" role="img" aria-label="Docker source and Dockerfile build an image that runs as a container">
+          <defs><marker id="docker-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5aa9ff"/></marker></defs><g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+            <rect x="15" y="35" width="165" height="82" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/><text x="97" y="70" fill="#edf6ff" font-size="16">Source + Dockerfile</text><text x="97" y="94" fill="#adc3d9" font-size="12">application inputs</text>
+            <rect x="220" y="35" width="145" height="82" rx="14" fill="#182a45" stroke="#5aa9ff" stroke-width="2"/><text x="292" y="70" fill="#edf6ff" font-size="16">Build</text><text x="292" y="94" fill="#adc3d9" font-size="12">docker build</text>
+            <rect x="410" y="35" width="145" height="82" rx="14" fill="#182a45" stroke="#8b5cf6" stroke-width="2"/><text x="482" y="70" fill="#edf6ff" font-size="16">Image</text><text x="482" y="94" fill="#adc3d9" font-size="12">versioned artifact</text>
+            <rect x="600" y="35" width="145" height="82" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/><text x="672" y="70" fill="#edf6ff" font-size="16">Container</text><text x="672" y="94" fill="#adc3d9" font-size="12">running process</text>
+            <path d="M180 76 H215 M365 76 H405 M555 76 H595" stroke="#5aa9ff" stroke-width="3" marker-end="url(#docker-arrow)"/>
+          </g></svg></div></div>
+        <div class="section-block"><h2>Beginner: build and run</h2><p>Use the sample app in the repository's learning path: <code>devops-learning-path/01-docker</code>.</p><pre class="code-block">docker build -t devops-hello:1.0 .
+docker run --rm -p 8080:8080 devops-hello:1.0
+docker ps
+docker logs &lt;container-id&gt;</pre><p>Open <code>http://localhost:8080/health</code>. A container port is not reachable from your host unless it is published.</p></div>
+        <div class="section-block"><h2>Intermediate: compose and lifecycle</h2><pre class="code-block">docker compose up --build
+docker compose ps
+docker compose logs
+docker compose down</pre><p>Change an app response, rebuild the image, and verify the running container uses the new version.</p></div>
+        <div class="section-block"><h2>Advanced: image security and reliability</h2><ul class="checklist"><li>Run as a non-root user.</li><li>Use a small, maintained base image and pin versions.</li><li>Keep secrets out of build arguments, image layers, and source control.</li><li>Use health checks and resource limits where supported.</li><li>Scan the image in CI and review findings.</li></ul><pre class="code-block">docker inspect devops-hello:1.0
+docker image history devops-hello:1.0</pre></div>
+        <div class="section-block"><h2>Practice and checkpoint</h2><ol class="checklist"><li>Add a <code>/version</code> endpoint and a test.</li><li>Change the host port mapping and confirm access.</li><li>Inspect the image user and health status.</li><li>Checkpoint: explain image vs container, layers, port mapping, and why secrets must not be baked into an image.</li></ol></div>
+      </div><aside class="sidebar-panel"><h3>Key concepts</h3><ul class="tools-list"><li>Dockerfile — build instructions</li><li>Image — immutable template</li><li>Container — running instance</li><li>Registry — image storage</li><li>Compose — local multi-service runner</li></ul><div class="section-block"><h3>Next step</h3><p>After Docker basics, learn infrastructure planning.</p><a class="button ghost" href="../terraform/index.html">Next: Terraform</a></div></aside></section>
+      <section class="card module-overview lesson-index">
+        <div class="section-title"><p class="eyebrow">10 focused lessons</p><h2>Docker learning sequence</h2></div>
+        <ol class="lesson-list">
+            <li><a href="lesson-01.html">Lesson 1: Images and containers</a><span>Distinguish a built image from a running container.</span></li>
+            <li><a href="lesson-02.html">Lesson 2: Dockerfile fundamentals</a><span>Build an image from ordered instructions.</span></li>
+            <li><a href="lesson-03.html">Lesson 3: Layers and build cache</a><span>Understand caching and make builds repeatable.</span></li>
+            <li><a href="lesson-04.html">Lesson 4: Ports and container networking</a><span>Connect host ports to application ports.</span></li>
+            <li><a href="lesson-05.html">Lesson 5: Volumes and persistent data</a><span>Separate data lifecycle from container lifecycle.</span></li>
+            <li><a href="lesson-06.html">Lesson 6: Compose services</a><span>Describe a local multi-container setup.</span></li>
+            <li><a href="lesson-07.html">Lesson 7: Health checks and resources</a><span>Make runtime health and resource assumptions explicit.</span></li>
+            <li><a href="lesson-08.html">Lesson 8: Non-root and image security</a><span>Reduce container privileges and avoid embedding sensitive data.</span></li>
+            <li><a href="lesson-09.html">Lesson 9: Tags and registries</a><span>Identify images reproducibly and understand registry workflows.</span></li>
+            <li><a href="lesson-10.html">Lesson 10: Debugging containers</a><span>Diagnose startup, logs, filesystem, and network behavior.</span></li>
+        </ol>
+      </section>
+    </main><footer class="site-footer"><div class="container footer-wrap"><span>Docker learning path</span><a href="../../index.html">Back to roadmap</a></div></footer><script src="../../script.js"></script>
+  </body>
+</html>

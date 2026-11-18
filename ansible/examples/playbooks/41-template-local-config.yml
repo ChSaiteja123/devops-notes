@@ -1,0 +1,14 @@
+---
+- name: Render the supplied local Jinja template
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+    app_name: template-practice
+    app_port: 8082
+  tasks:
+    - name: Render configuration without restarting a service
+      ansible.builtin.template:
+        src: ../templates/app.conf.j2
+        dest: "{{ lab_dir }}/template-example.conf"
+        mode: "0640"

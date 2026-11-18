@@ -1,0 +1,27 @@
+name: Validate GitOps manifests
+
+on:
+  pull_request:
+    paths:
+      - "gitops/examples/k8s/**"
+      - "gitops/examples/.github/workflows/validate.yaml"
+  push:
+    paths:
+      - "gitops/examples/k8s/**"
+      - "gitops/examples/.github/workflows/validate.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v4
+      - name: Render development overlay
+        run: kubectl kustomize gitops/examples/k8s/overlays/dev > rendered.yaml
+      - name: Verify rendered manifests are non-empty
+        run: test -s rendered.yaml

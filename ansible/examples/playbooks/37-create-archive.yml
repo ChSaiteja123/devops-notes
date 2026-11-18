@@ -1,0 +1,17 @@
+---
+- name: Archive one lab report
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Create a harmless report file
+      ansible.builtin.copy:
+        content: Archive practice\n
+        dest: "{{ lab_dir }}/source.txt"
+        mode: "0640"
+    - name: Archive only the declared lab report
+      ansible.builtin.archive:
+        path: "{{ lab_dir }}/source.txt"
+        dest: "{{ lab_dir }}/source.tar.gz"
+        format: gz

@@ -1,0 +1,9 @@
+# Example: Service labels
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18086:80"
+    labels:
+      com.example.learning: "true"
+      com.example.topic: compose-labels

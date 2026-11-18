@@ -1,0 +1,15 @@
+---
+- name: Assert a lab file exists
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Inspect the marker from playbook 02
+      ansible.builtin.stat:
+        path: "{{ lab_dir }}/hello.txt"
+      register: marker
+    - name: Require the expected marker
+      ansible.builtin.assert:
+        that: ["marker.stat.exists", "marker.stat.isreg"]
+        fail_msg: Run playbook 02-local-file.yml first.

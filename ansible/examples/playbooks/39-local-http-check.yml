@@ -1,0 +1,13 @@
+---
+- name: Check the local demo health endpoint
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Request the explicitly local health endpoint
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/health
+        method: GET
+        status_code: 200
+        return_content: false

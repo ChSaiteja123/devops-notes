@@ -1,0 +1,19 @@
+---
+- name: Register and inspect a file result
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Create a scoped marker
+      ansible.builtin.copy:
+        content: Registered-result practice\n
+        dest: "{{ lab_dir }}/registered.txt"
+        mode: "0640"
+    - name: Inspect the marker
+      ansible.builtin.stat:
+        path: "{{ lab_dir }}/registered.txt"
+      register: marker_result
+    - name: Display selected result fields
+      ansible.builtin.debug:
+        msg: "exists={{ marker_result.stat.exists }}, size={{ marker_result.stat.size }}"

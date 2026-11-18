@@ -1,0 +1,13 @@
+---
+- name: Back up a lab file before replacing it
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Write one lab file while preserving a prior copy
+      ansible.builtin.copy:
+        content: Current learning version\n
+        dest: "{{ lab_dir }}/backup-practice.txt"
+        backup: true
+        mode: "0640"

@@ -1,0 +1,23 @@
+---
+- name: Install a small package set on the explicitly selected local lab host
+  hosts: local
+  become: true
+  gather_facts: true
+  vars:
+    learning_packages:
+      - curl
+      - git
+      - python3
+  tasks:
+    - name: Confirm this example is running on a supported distribution family
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family in ["Debian", "RedHat"]
+        fail_msg: >-
+          This example supports Debian-family and RedHat-family systems only.
+          Review package names before adapting it for another distribution.
+
+    - name: Install the declared learning packages
+      ansible.builtin.package:
+        name: "{{ learning_packages }}"
+        state: present

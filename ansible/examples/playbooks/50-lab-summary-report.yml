@@ -1,0 +1,15 @@
+---
+- name: Write a bounded local summary report
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Write fixed learning metadata inside the lab directory
+      ansible.builtin.copy:
+        content: |
+          Ansible example catalog
+          Target: local
+          Output scope: {{ lab_dir }}
+        dest: "{{ lab_dir }}/catalog-report.txt"
+        mode: "0640"

@@ -1,0 +1,12 @@
+---
+- name: Validate a local demo port
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+    app_port: 8080
+  tasks:
+    - name: Validate the port input
+      ansible.builtin.assert:
+        that: ["app_port | int >= 1", "app_port | int <= 65535"]
+        fail_msg: app_port must be between 1 and 65535

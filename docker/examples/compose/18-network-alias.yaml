@@ -1,0 +1,13 @@
+# Example: Network-scoped alias
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18097:80"
+    networks:
+      learning:
+        aliases:
+          - docs.local.test
+networks:
+  learning:
+    driver: bridge

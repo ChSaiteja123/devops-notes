@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kubernetes Lesson 5: Probes and health | DevOps Notes</title>
+    <meta name="description" content="Use startup, readiness, and liveness probes for different purposes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a class="active" href="index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Kubernetes • Lesson 5 of 10</p>
+        <h1>Probes and health</h1>
+        <p>Use startup, readiness, and liveness probes for different purposes.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Concept</h2>
+            <p>Readiness controls whether a Pod receives service traffic; liveness can restart a stuck container; startup probes protect slow-starting apps.</p>
+          </div>
+          <div class="section-block expert-box">
+            <h2>Expert lens</h2>
+            <p>Startup probes gate liveness and readiness checks during initialization; liveness triggers restarts, while readiness controls traffic eligibility. A failing liveness probe under load can amplify an outage.</p>
+            <p>As you practice, distinguish what the tool guarantees from what still depends on configuration, permissions, environment, and human review.</p>
+          </div>
+          <div class="section-block">
+            <h2>Example</h2>
+            <pre class="code-block">kubectl describe pod &lt;pod-name&gt;
+kubectl get pods</pre>
+          </div>
+          <div class="section-block">
+            <h2>Practice task</h2>
+            <p>Change a probe path in a local manifest, observe readiness, then restore the working path.</p>
+          </div>
+          <div class="section-block">
+            <h2>Evidence and extension</h2>
+            <p>Capture the command or configuration you used, the observed result, and one failure you ruled out. Extend the exercise with a second valid input or a controlled failure in a local or isolated, authorized sandbox; avoid production and unplanned cloud spend.</p>
+          </div>
+          <div class="note-box"><strong>Checkpoint:</strong> What problem can an overly aggressive liveness probe cause?</div>
+          <div class="section-block source-list">
+            <h2>Primary sources</h2>
+            <p>These official references provide the deeper specifications and operational guidance behind this lesson. Check version-specific pages before applying examples to a real environment.</p>
+            <ul>
+              <li><a href="https://kubernetes.io/docs/concepts/architecture/" target="_blank" rel="noopener noreferrer">Kubernetes architecture</a></li>
+              <li><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/" target="_blank" rel="noopener noreferrer">Kubernetes probes</a></li>
+              <li><a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener noreferrer">Kubernetes resource management</a></li>
+              <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html" target="_blank" rel="noopener noreferrer">EKS version lifecycle</a></li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a class="button ghost" href="lesson-04.html">← Previous lesson</a>
+            <a class="button primary" href="lesson-06.html">Next lesson →</a>
+          </div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Study loop</h3>
+          <ul class="tools-list">
+            <li>Read the concept</li>
+            <li>Type and run the example</li>
+            <li>Change one thing</li>
+            <li>Record result and errors</li>
+            <li>Commit your practice</li>
+          </ul>
+          <div class="section-block">
+            <h3>Safety</h3>
+            <p>Use a local lab and data you own. Review targets and permissions before any remote or cloud action.</p>
+            <a class="button ghost" href="index.html">All Kubernetes lessons</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Kubernetes • Lesson 5</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

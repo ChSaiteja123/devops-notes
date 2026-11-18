@@ -1,0 +1,16 @@
+---
+- name: Calculate a checksum for a lab file
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Inspect the marker created by playbook 02
+      ansible.builtin.stat:
+        path: "{{ lab_dir }}/hello.txt"
+        checksum_algorithm: sha256
+      register: marker
+    - name: Report its checksum when present
+      ansible.builtin.debug:
+        msg: "SHA-256: {{ marker.stat.checksum }}"
+      when: marker.stat.exists

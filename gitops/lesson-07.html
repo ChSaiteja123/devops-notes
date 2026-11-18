@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitOps Lesson 7: CI builds and GitOps promotion | DevOps Notes</title>
+    <meta name="description" content="Separate artifact creation from deployment-state changes." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a class="active" href="index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">GitOps • Lesson 7 of 10</p>
+        <h1>CI builds and GitOps promotion</h1>
+        <p>Separate artifact creation from deployment-state changes.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Concept</h2>
+            <p>CI tests and builds an immutable image reference; GitOps promotion updates the desired configuration repository. The controller deploys from the approved configuration commit, so CI need not hold broad cluster credentials.</p>
+          </div>
+          <div class="section-block expert-box">
+            <h2>Expert lens</h2>
+            <p>CI should build and test artifacts; a GitOps change should promote an immutable image reference. Prefer identity federation and short-lived credentials over a CI token with broad cluster write access.</p>
+            <p>As you practice, distinguish what the tool guarantees from what still depends on configuration, permissions, environment, and human review.</p>
+          </div>
+          <div class="section-block">
+            <h2>Example</h2>
+            <pre class="code-block">git log --oneline -- app/
+git log --oneline -- gitops/
+# Use an immutable image tag such as the source commit SHA.</pre>
+          </div>
+          <div class="section-block">
+            <h2>Practice task</h2>
+            <p>Plan the GitLab flow in the platform README: test, scan, build, then propose a reviewed image-reference change to the GitOps repo. Do not publish an image or change a live cluster for this exercise.</p>
+          </div>
+          <div class="section-block">
+            <h2>Evidence and extension</h2>
+            <p>Capture the command or configuration you used, the observed result, and one failure you ruled out. Extend the exercise with a second valid input or a controlled failure in a local or isolated, authorized sandbox; avoid production and unplanned cloud spend.</p>
+          </div>
+          <div class="note-box"><strong>Checkpoint:</strong> Why should deployment state point to an immutable image digest or commit-specific tag?</div>
+          <div class="section-block source-list">
+            <h2>Primary sources</h2>
+            <p>These official references provide the deeper specifications and operational guidance behind this lesson. Check version-specific pages before applying examples to a real environment.</p>
+            <ul>
+              <li><a href="https://opengitops.dev/" target="_blank" rel="noopener noreferrer">OpenGitOps principles</a></li>
+              <li><a href="https://argo-cd.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">Argo CD documentation</a></li>
+              <li><a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/" target="_blank" rel="noopener noreferrer">Argo CD automated sync</a></li>
+              <li><a href="https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/" target="_blank" rel="noopener noreferrer">Kubernetes declarative configuration</a></li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a class="button ghost" href="lesson-06.html">← Previous lesson</a>
+            <a class="button primary" href="lesson-08.html">Next lesson →</a>
+          </div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Study loop</h3>
+          <ul class="tools-list">
+            <li>Read the concept</li>
+            <li>Type and run the example</li>
+            <li>Change one thing</li>
+            <li>Record result and errors</li>
+            <li>Commit your practice</li>
+          </ul>
+          <div class="section-block">
+            <h3>Safety</h3>
+            <p>Use a local lab and data you own. Review targets and permissions before any remote or cloud action.</p>
+            <a class="button ghost" href="index.html">All GitOps lessons</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>GitOps • Lesson 7</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

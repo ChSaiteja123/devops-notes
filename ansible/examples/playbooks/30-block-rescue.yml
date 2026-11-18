@@ -1,0 +1,21 @@
+---
+- name: Recover from a controlled task failure
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Demonstrate error handling without changing system state
+      block:
+        - name: Trigger an expected assertion failure
+          ansible.builtin.assert:
+            that: false
+            fail_msg: This failure is intentional.
+      rescue:
+        - name: Report that the error was handled
+          ansible.builtin.debug:
+            msg: Expected failure caught by rescue.
+      always:
+        - name: Report block completion
+          ansible.builtin.debug:
+            msg: The always section ran.

@@ -1,0 +1,14 @@
+# Example: Attach to two networks
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18115:80"
+    networks:
+      - frontend
+      - backend
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge

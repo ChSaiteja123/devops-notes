@@ -1,0 +1,16 @@
+---
+- name: Combine non-sensitive dictionaries
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Combine two harmless settings maps
+      ansible.builtin.set_fact:
+        merged: "{{ base | combine(extra) }}"
+      vars:
+        base: { app_name: learning-demo, log_level: info }
+        extra: { log_format: text }
+    - name: Display merged settings
+      ansible.builtin.debug:
+        var: merged

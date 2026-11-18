@@ -1,0 +1,17 @@
+---
+- name: Extract an archive into the lab directory
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Ensure a separate extraction destination exists
+      ansible.builtin.file:
+        path: "{{ lab_dir }}/extracted"
+        state: directory
+        mode: "0750"
+    - name: Extract the archive created by playbook 37
+      ansible.builtin.unarchive:
+        src: "{{ lab_dir }}/source.tar.gz"
+        dest: "{{ lab_dir }}/extracted"
+        remote_src: true

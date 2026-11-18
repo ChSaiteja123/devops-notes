@@ -1,0 +1,13 @@
+---
+- name: Wait briefly for the local demo port
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Wait up to five seconds for local port 8080
+      ansible.builtin.wait_for:
+        host: 127.0.0.1
+        port: 8080
+        state: started
+        timeout: 5

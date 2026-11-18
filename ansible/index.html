@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ansible: Beginner to Advanced | DevOps Notes</title>
+    <meta name="description" content="Learn Ansible inventories, playbooks, idempotence, roles, templates, and safe automation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header"><div class="container nav-wrap"><div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div><nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a class="active" href="index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav></div></header>
+    <main class="container">
+      <section class="page-header"><p class="eyebrow accent">Learning path 04</p><h1>Ansible: automate configuration repeatably</h1><p>Start with localhost playbooks. Learn to describe the desired state, preview changes, and target only systems you are authorized to manage.</p></section>
+      <section class="content-grid"><div class="content-panel">
+        <div class="section-block"><h2>How Ansible applies configuration</h2><div class="diagram-wrap"><svg viewBox="0 0 760 180" role="img" aria-label="Ansible reads inventory and playbooks, checks hosts, applies only needed changes, and reports results">
+          <defs><marker id="ans-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5aa9ff"/></marker></defs><g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+            <rect x="18" y="28" width="155" height="78" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/><text x="95" y="61" fill="#edf6ff" font-size="16">Inventory</text><text x="95" y="84" fill="#adc3d9" font-size="12">approved hosts</text>
+            <rect x="210" y="28" width="155" height="78" rx="14" fill="#182a45" stroke="#5aa9ff" stroke-width="2"/><text x="287" y="61" fill="#edf6ff" font-size="16">Playbook</text><text x="287" y="84" fill="#adc3d9" font-size="12">desired state</text>
+            <rect x="402" y="28" width="155" height="78" rx="14" fill="#182a45" stroke="#8b5cf6" stroke-width="2"/><text x="479" y="61" fill="#edf6ff" font-size="16">Ansible</text><text x="479" y="84" fill="#adc3d9" font-size="12">control node</text>
+            <rect x="595" y="28" width="150" height="78" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/><text x="670" y="61" fill="#edf6ff" font-size="16">Managed host</text><text x="670" y="84" fill="#adc3d9" font-size="12">check • change</text>
+            <path d="M173 67 H205 M365 67 H397 M557 67 H590" stroke="#5aa9ff" stroke-width="3" marker-end="url(#ans-arrow)"/>
+            <rect x="225" y="130" width="320" height="38" rx="10" fill="#101b2d" stroke="#4ecdc4"/><text x="385" y="154" fill="#adc3d9" font-size="13">Idempotence: repeated runs converge on desired state</text>
+          </g></svg></div></div>
+        <div class="section-block"><h2>Beginner: inventory and first play</h2><p>Use the localhost-only sample files in <code>devops-learning-path/03-ansible</code>. For Windows, use WSL2 or Linux.</p><pre class="code-block">ansible --version
+ansible-inventory --list
+ansible-playbook playbooks/01-ping.yml</pre></div>
+        <div class="section-block"><h2>Intermediate: idempotent tasks</h2><pre class="code-block">ansible-playbook playbooks/02-local-file.yml
+ansible-playbook playbooks/02-local-file.yml --check --diff</pre><p>Run it twice and compare the changed-task count. Check mode is a preview and not every module supports it fully.</p></div>
+        <div class="section-block"><h2>Advanced: roles, templates, and safe targeting</h2><ul class="checklist"><li>Organize reusable work into roles with defaults, tasks, handlers, and templates.</li><li>Use tags and limits to control execution scope.</li><li>Use Ansible Vault for encrypted variables where appropriate; do not commit plaintext secrets.</li><li>Review inventory and run a check/diff before changing remote hosts.</li></ul><pre class="code-block">ansible-playbook playbooks/03-role-template.yml -e app_port=8081</pre></div>
+        <div class="section-block"><h2>Practice and checkpoint</h2><ol class="checklist"><li>Render a local config file using a Jinja template.</li><li>Add a variable and override it at runtime.</li><li>Run the same playbook twice and compare results.</li><li>Checkpoint: explain inventory, play, task, role, handler, idempotence, and check-mode limitations.</li></ol></div>
+      </div><aside class="sidebar-panel"><h3>Key concepts</h3><ul class="tools-list"><li>Inventory — target hosts and groups</li><li>Playbook — desired automation steps</li><li>Module — a specific operation</li><li>Role — reusable playbook structure</li><li>Handler — run on notification/change</li></ul><div class="section-block"><h3>Next step</h3><p>Learn container orchestration locally before EKS.</p><a class="button ghost" href="../kubernetes/index.html">Next: Kubernetes</a></div></aside></section>
+      <section class="card module-overview lesson-index">
+        <div class="section-title"><p class="eyebrow">10 focused lessons</p><h2>Ansible learning sequence</h2></div>
+        <ol class="lesson-list">
+            <li><a href="lesson-01.html">Lesson 1: Control node and managed hosts</a><span>Understand where Ansible runs and how it reaches targets.</span></li>
+            <li><a href="lesson-02.html">Lesson 2: Inventory and groups</a><span>Organize hosts and target subsets deliberately.</span></li>
+            <li><a href="lesson-03.html">Lesson 3: First playbook</a><span>Read YAML plays, hosts, and tasks.</span></li>
+            <li><a href="lesson-04.html">Lesson 4: Modules and idempotence</a><span>Use declarative modules that converge to the requested state.</span></li>
+            <li><a href="lesson-05.html">Lesson 5: Variables and precedence</a><span>Parameterize tasks without duplicating playbooks.</span></li>
+            <li><a href="lesson-06.html">Lesson 6: Templates and configuration</a><span>Render text files from variables with Jinja templates.</span></li>
+            <li><a href="lesson-07.html">Lesson 7: Handlers and change notification</a><span>Restart a service only when related configuration changes.</span></li>
+            <li><a href="lesson-08.html">Lesson 8: Roles and reusable structure</a><span>Organize defaults, tasks, templates, and handlers.</span></li>
+            <li><a href="lesson-09.html">Lesson 9: Loops, conditions, and error handling</a><span>Express repeated or conditional work clearly.</span></li>
+            <li><a href="lesson-10.html">Lesson 10: Vault, check mode, and safe operations</a><span>Protect sensitive variables and preview changes.</span></li>
+        </ol>
+      </section>
+    </main><footer class="site-footer"><div class="container footer-wrap"><span>Ansible learning path</span><a href="../../index.html">Back to roadmap</a></div></footer><script src="../../script.js"></script>
+  </body>
+</html>

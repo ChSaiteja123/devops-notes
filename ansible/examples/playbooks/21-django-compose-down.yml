@@ -1,0 +1,9 @@
+---
+- name: Stop the local Django learning service
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Stop and remove Django Compose project containers and network
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}/../../../docker/services/django"
+        state: absent

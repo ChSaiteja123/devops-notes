@@ -1,0 +1,19 @@
+---
+- name: Check the loopback-only demo service
+  hosts: local
+  gather_facts: false
+  vars:
+    demo_health_url: http://127.0.0.1:8080/health
+  tasks:
+    - name: Request the local demo health endpoint
+      ansible.builtin.uri:
+        url: "{{ demo_health_url }}"
+        method: GET
+        status_code: 200
+        return_content: true
+      register: demo_health
+
+    - name: Confirm the health response is successful
+      ansible.builtin.assert:
+        that:
+          - demo_health.status == 200

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kubernetes & GitOps</title>
+    <meta name="description" content="Kubernetes, GitOps, ingress, networking, storage, observability, and troubleshooting notes for DevOps engineers." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div>
+            <div class="eyebrow">Knowledge Base</div>
+            <strong>DevOps Notes</strong>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a class="active" href="index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Learning path 07</p>
+        <h1>Kubernetes, GitOps, and observability</h1>
+        <p>Start with Pods, Deployments, and Services on a local cluster. Progress to configuration, rollout safety, GitOps, and operations. Use EKS only after understanding the local workflow.</p>
+      </section>
+
+      <section class="card module-overview">
+        <div class="section-title"><p class="eyebrow">Local first</p><h2>Three stages to Kubernetes confidence</h2></div>
+        <div class="cards-grid two-col">
+          <article class="info-card"><h3>Beginner</h3><p>Deploy a sample workload with <code>kind</code>; inspect Pods, Services, events, and logs.</p></article>
+          <article class="info-card"><h3>Intermediate</h3><p>Practice ConfigMaps, probes, resource requests, scaling, and rolling updates.</p></article>
+          <article class="info-card"><h3>Advanced</h3><p>Study RBAC, network policy, GitOps reconciliation, progressive delivery, and observability.</p></article>
+          <article class="info-card"><h3>Optional EKS</h3><p>After local practice, plan for AWS identity, networking, costs, and cleanup before creating a cluster.</p></article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Kubernetes architecture</h2>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 600 260" role="img" aria-label="Kubernetes architecture diagram">
+                <rect x="35" y="80" width="135" height="95" rx="16" fill="#182a45" stroke="#4ecdc4"/>
+                <text x="102" y="120" text-anchor="middle" fill="#edf6ff" font-size="18">API Server</text>
+                <text x="102" y="145" text-anchor="middle" fill="#adc3d9" font-size="12">Control Plane</text>
+
+                <rect x="215" y="80" width="135" height="95" rx="16" fill="#182a45" stroke="#5aa9ff"/>
+                <text x="282" y="126" text-anchor="middle" fill="#edf6ff" font-size="18">Scheduler</text>
+                <text x="282" y="145" text-anchor="middle" fill="#adc3d9" font-size="12">etcd + Controllers</text>
+
+                <rect x="395" y="60" width="170" height="120" rx="18" fill="#182a45" stroke="#8b5cf6"/>
+                <text x="480" y="100" text-anchor="middle" fill="#edf6ff" font-size="18">Worker Nodes</text>
+                <text x="480" y="126" text-anchor="middle" fill="#adc3d9" font-size="12">kubelet + kube-proxy</text>
+                <text x="480" y="150" text-anchor="middle" fill="#adc3d9" font-size="12">Pods + Containers</text>
+
+                <path d="M170 127 H215" stroke="#5aa9ff" stroke-width="3" marker-end="url(#arrow)"/>
+                <path d="M350 127 H395" stroke="#5aa9ff" stroke-width="3" marker-end="url(#arrow)"/>
+                <defs>
+                  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#5aa9ff"/>
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <div class="note-box">A local <code>kind</code> cluster is enough for the beginner and intermediate labs. EKS, worker nodes, networking, and load balancers can create ongoing charges.</div>
+          </div>
+
+          <div class="section-block">
+            <h2>GitOps flow</h2>
+            <p>Learn version control first in <a href="../git/index.html">the Git guide</a>. Keep the desired Kubernetes state in Git and let a controller reconcile it.</p>
+            <pre class="code-block">Git repo
+   ↓
+CI pipeline builds image + tests
+   ↓
+Push to registry
+   ↓
+Argo CD / Flux sees desired state
+   ↓
+Kubernetes reconciles workload
+   ↓
+Health checks + Prometheus + alerts</pre>
+            <ul class="checklist">
+              <li>Git is the source of truth for configuration and deployment states.</li>
+              <li>Use Argo CD or Flux to reconcile desired versus live cluster state.</li>
+              <li>Use Helm charts or Kustomize for packaged deployments and environment overlays.</li>
+              <li>Rollback often means reverting source and allowing GitOps reconciliation to restore desired state.</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h2>Key kubectl commands</h2>
+            <div class="command-table">
+              <table>
+                <thead>
+                  <tr><th>Command</th><th>Use</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>kubectl get pods -A</td><td>List pods across namespaces.</td></tr>
+                  <tr><td>kubectl describe pod myapp</td><td>Inspect status, restart history, and events.</td></tr>
+                  <tr><td>kubectl logs deployment/myapp --tail=100</td><td>Review recent app logs.</td></tr>
+                  <tr><td>kubectl rollout status deployment/myapp</td><td>Wait for a deployment to finish.</td></tr>
+                  <tr><td>kubectl rollout undo deployment/myapp</td><td>Perform a rollback to the previous revision.</td></tr>
+                  <tr><td>kubectl get events --sort-by=.metadata.creationTimestamp</td><td>Review runtime events and cluster issues.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-panel">
+          <h3>Observability stack</h3>
+          <ul class="tools-list">
+            <li>Prometheus metrics and alert rules</li>
+            <li>Grafana dashboards and visual analysis</li>
+            <li>Alertmanager routing and notifications</li>
+            <li>OpenTelemetry for traces and telemetry</li>
+            <li>Loki / Elasticsearch for log aggregation</li>
+          </ul>
+
+          <div class="section-block">
+            <h3>Common incidents</h3>
+            <ul class="tools-list">
+              <li>CrashLoopBackOff</li>
+              <li>ImagePullBackOff</li>
+              <li>Pending pod scheduling</li>
+              <li>OOMKilled</li>
+              <li>DNS resolution failures</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+      <section class="card module-overview lesson-index">
+        <div class="section-title"><p class="eyebrow">10 focused lessons</p><h2>Kubernetes learning sequence</h2></div>
+        <ol class="lesson-list">
+            <li><a href="lesson-01.html">Lesson 1: Cluster architecture</a><span>Understand control plane, nodes, API, scheduler, and controllers.</span></li>
+            <li><a href="lesson-02.html">Lesson 2: Pods and Deployments</a><span>Run replicated application containers using declarative resources.</span></li>
+            <li><a href="lesson-03.html">Lesson 3: Services and discovery</a><span>Give changing Pods a stable network endpoint.</span></li>
+            <li><a href="lesson-04.html">Lesson 4: ConfigMaps and Secrets</a><span>Separate non-sensitive configuration from images.</span></li>
+            <li><a href="lesson-05.html">Lesson 5: Probes and health</a><span>Use startup, readiness, and liveness probes for different purposes.</span></li>
+            <li><a href="lesson-06.html">Lesson 6: Resources and scheduling</a><span>Set resource requests and limits deliberately.</span></li>
+            <li><a href="lesson-07.html">Lesson 7: Rollouts and rollback</a><span>Deploy a new version while monitoring rollout health.</span></li>
+            <li><a href="lesson-08.html">Lesson 8: Ingress and network policy</a><span>Understand external routing and workload traffic controls.</span></li>
+            <li><a href="lesson-09.html">Lesson 9: RBAC and workload security</a><span>Limit who can call the API and what workloads can do.</span></li>
+            <li><a href="lesson-10.html">Lesson 10: Observability, GitOps, and EKS</a><span>Connect metrics, logs, desired state, and managed cluster operations.</span></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <span>Kubernetes & GitOps Notes</span>
+        <span>Platform and reliability engineering</span>
+      </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

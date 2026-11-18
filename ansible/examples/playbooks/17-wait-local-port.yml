@@ -1,0 +1,17 @@
+---
+- name: Wait briefly for the local demo service port
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Check whether port 8080 is already accepting local connections
+      ansible.builtin.wait_for:
+        host: 127.0.0.1
+        port: 8080
+        state: started
+        timeout: 2
+      register: local_port_check
+      failed_when: false
+
+    - name: Report whether the loopback port accepted a connection
+      ansible.builtin.debug:
+        msg: "{{ local_port_check.state | default(local_port_check.msg | default('No status returned')) }}"

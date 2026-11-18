@@ -1,0 +1,16 @@
+---
+- name: Validate several values with a loop
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+    supported_modes:
+      - local
+      - check
+      - demo
+  tasks:
+    - name: Validate each supported learning mode
+      ansible.builtin.assert:
+        that: ["item in supported_modes"]
+        fail_msg: "Unsupported learning mode: {{ item }}"
+      loop: "{{ supported_modes }}"

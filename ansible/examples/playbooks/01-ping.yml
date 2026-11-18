@@ -1,0 +1,7 @@
+---
+- name: Check the local Ansible connection
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Confirm Ansible can run a module locally
+      ansible.builtin.ping:

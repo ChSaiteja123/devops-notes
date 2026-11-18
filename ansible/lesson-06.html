@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ansible Lesson 6: Templates and configuration | DevOps Notes</title>
+    <meta name="description" content="Render text files from variables with Jinja templates." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a class="active" href="index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Ansible • Lesson 6 of 10</p>
+        <h1>Templates and configuration</h1>
+        <p>Render text files from variables with Jinja templates.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Concept</h2>
+            <p>The template module renders a Jinja file on the control node and transfers the result. Use explicit ownership, modes, and destination paths.</p>
+          </div>
+          <div class="section-block expert-box">
+            <h2>Expert lens</h2>
+            <p>Templates are rendered on the control node and then transferred. Set destination, ownership, and permissions explicitly, and validate rendered output before applying service changes.</p>
+            <p>As you practice, distinguish what the tool guarantees from what still depends on configuration, permissions, environment, and human review.</p>
+          </div>
+          <div class="section-block">
+            <h2>Example</h2>
+            <pre class="code-block">ansible-playbook playbooks/03-role-template.yml
+cat /tmp/devops-learning/app.conf</pre>
+          </div>
+          <div class="section-block">
+            <h2>Practice task</h2>
+            <p>Change a harmless template value and verify the output file changes only as expected.</p>
+          </div>
+          <div class="section-block">
+            <h2>Evidence and extension</h2>
+            <p>Capture the command or configuration you used, the observed result, and one failure you ruled out. Extend the exercise with a second valid input or a controlled failure in a local or isolated, authorized sandbox; avoid production and unplanned cloud spend.</p>
+          </div>
+          <div class="note-box"><strong>Checkpoint:</strong> How do templates help keep environment-specific configuration maintainable?</div>
+          <div class="section-block source-list">
+            <h2>Primary sources</h2>
+            <p>These official references provide the deeper specifications and operational guidance behind this lesson. Check version-specific pages before applying examples to a real environment.</p>
+            <ul>
+              <li><a href="https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html" target="_blank" rel="noopener noreferrer">Ansible inventory</a></li>
+              <li><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html" target="_blank" rel="noopener noreferrer">Ansible playbooks</a></li>
+              <li><a href="https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_reuse_roles.html" target="_blank" rel="noopener noreferrer">Ansible roles</a></li>
+              <li><a href="https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html" target="_blank" rel="noopener noreferrer">Ansible releases and maintenance</a></li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a class="button ghost" href="lesson-05.html">← Previous lesson</a>
+            <a class="button primary" href="lesson-07.html">Next lesson →</a>
+          </div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Study loop</h3>
+          <ul class="tools-list">
+            <li>Read the concept</li>
+            <li>Type and run the example</li>
+            <li>Change one thing</li>
+            <li>Record result and errors</li>
+            <li>Commit your practice</li>
+          </ul>
+          <div class="section-block">
+            <h3>Safety</h3>
+            <p>Use a local lab and data you own. Review targets and permissions before any remote or cloud action.</p>
+            <a class="button ghost" href="index.html">All Ansible lessons</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Ansible • Lesson 6</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

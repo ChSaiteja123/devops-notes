@@ -1,0 +1,15 @@
+---
+- name: Select tasks with tags
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Display the overview
+      ansible.builtin.debug:
+        msg: Use --tags overview or --tags checks.
+      tags: [overview]
+    - name: Check the configured lab path
+      ansible.builtin.assert:
+        that: ["lab_dir is string"]
+      tags: [checks]

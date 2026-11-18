@@ -1,0 +1,15 @@
+---
+- name: Inspect installed package facts
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Gather package facts without changing package state
+      ansible.builtin.package_facts:
+        manager: auto
+    - name: Report selected packages when present
+      ansible.builtin.debug:
+        msg: "{{ item }} is installed"
+      loop: [curl, git, python3]
+      when: item in ansible_facts.packages

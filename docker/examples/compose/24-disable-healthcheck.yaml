@@ -1,0 +1,8 @@
+# Example: Disable image health check
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18103:80"
+    healthcheck:
+      disable: true

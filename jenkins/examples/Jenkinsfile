@@ -1,0 +1,31 @@
+pipeline {
+    agent {
+        label 'python'
+    }
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Python validation') {
+            steps {
+                sh 'python --version'
+                sh 'python -m compileall -q .'
+            }
+        }
+
+        stage('Tests') {
+            steps {
+                sh 'python -m unittest discover -s ai/ai-devops/visual-learning/tests -v'
+            }
+        }
+    }
+}

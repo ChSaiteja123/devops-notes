@@ -1,0 +1,7 @@
+# Example: Run a process as non-root
+services:
+  worker:
+    image: busybox:1.36.1
+    user: "10001:10001"
+    command: ["sh", "-c", "sleep 3600"]
+    read_only: true

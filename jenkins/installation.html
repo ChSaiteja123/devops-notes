@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Install Jenkins | DevOps Notes</title>
+    <meta name="description" content="Install and run Jenkins locally using Docker Compose, then verify and stop the service." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="../../index.html"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a><a href="../git/index.html">Git</a><a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a><a href="../ansible/index.html">Ansible</a>
+          <a class="active" href="index.html">Jenkins</a><a href="../kubernetes/index.html">Kubernetes</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Jenkins · setup</p>
+        <h1>Install Jenkins locally</h1>
+        <p>This Compose setup is intended for a developer workstation. It binds the web interface to localhost and stores Jenkins state in a named volume.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Prerequisites</h2>
+            <ul class="checklist">
+              <li>Install Docker Engine and the Docker Compose plugin.</li>
+              <li>Review <a href="examples/compose.yaml">the Compose configuration</a> before starting it.</li>
+              <li>Use a local machine with port 8080 available.</li>
+            </ul>
+          </div>
+          <div class="section-block">
+            <h2>Start the controller</h2>
+            <pre class="code-block">cd jenkins\examples
+docker compose config
+docker compose up -d
+docker compose ps</pre>
+            <p>Open <code>http://localhost:8080</code> and follow the first-run wizard. The initial setup secret is printed in the container logs; keep it private and use it only in the local wizard.</p>
+            <pre class="code-block">docker compose logs jenkins</pre>
+          </div>
+          <div class="section-block">
+            <h2>Stop and clean up</h2>
+            <pre class="code-block">docker compose down</pre>
+            <p>This stops the service and keeps the named volume. To permanently remove the local Jenkins state, use the volume-removal command only after confirming the data is disposable:</p>
+            <pre class="code-block">docker compose down --volumes</pre>
+          </div>
+        </div>
+        <aside class="content-panel">
+          <h2>What this configuration does</h2>
+          <ul class="checklist">
+            <li>Uses the official Jenkins LTS container image.</li>
+            <li>Publishes the UI only on the local loopback interface.</li>
+            <li>Persists controller data in <code>jenkins_home</code>.</li>
+            <li>Does not mount the host Docker socket or expose the agent port.</li>
+          </ul>
+          <p>The sample pipeline runs on a separate Linux build agent labeled <code>python</code>; the controller container is not a build agent.</p>
+          <div class="note-box">For production installations, follow the official Jenkins documentation for supported platforms, Java requirements, security, upgrades, backups, and networking.</div>
+          <p><a href="https://www.jenkins.io/doc/book/installing/">Official Jenkins installation guide</a></p>
+          <a href="index.html">← Jenkins overview</a>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Local setup guide</span><a href="configuration.html">Next: configuration →</a></div></footer>
+  </body>
+</html>

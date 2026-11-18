@@ -1,0 +1,9 @@
+# Example: Isolated internal network
+services:
+  web:
+    image: nginx:stable-alpine
+    networks:
+      - isolated
+networks:
+  isolated:
+    internal: true

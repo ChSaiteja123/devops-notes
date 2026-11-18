@@ -1,0 +1,26 @@
+---
+- name: Read-only local service audit
+  hosts: local
+  become: false
+  gather_facts: false
+  tasks:
+    - name: Gather service facts without changing services
+      ansible.builtin.service_facts:
+
+    - name: Show selected service states when installed
+      ansible.builtin.debug:
+        msg: >-
+          {{ item }}:
+          {{ ansible_facts.services.get(item + '.service',
+             ansible_facts.services.get(item, {})).get('state', 'state unavailable') }}
+      loop: "{{ audit_service_names }}"
+      vars:
+        audit_service_names:
+          - ssh
+          - sshd
+          - cron
+          - crond
+          - docker
+      loop_control:
+        label: "{{ item }}"
+      when: item + '.service' in ansible_facts.services or item in ansible_facts.services

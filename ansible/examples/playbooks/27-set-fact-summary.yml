@@ -1,0 +1,13 @@
+---
+- name: Build a summary with set_fact
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Assemble harmless learning metadata
+      ansible.builtin.set_fact:
+        summary: { topic: ansible, target: local, repeatable: true }
+    - name: Display the summary
+      ansible.builtin.debug:
+        var: summary

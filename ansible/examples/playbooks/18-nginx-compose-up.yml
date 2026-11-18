@@ -1,0 +1,11 @@
+---
+- name: Start the local Nginx learning service
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Build and start Nginx Compose project
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}/../../../docker/services/nginx"
+        state: present
+        wait: true
+        wait_timeout: 60

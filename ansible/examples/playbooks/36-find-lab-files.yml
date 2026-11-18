@@ -1,0 +1,21 @@
+---
+- name: Search only the lab directory
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Create the search directory if absent
+      ansible.builtin.file:
+        path: "{{ lab_dir }}"
+        state: directory
+        mode: "0750"
+    - name: Find files within the explicitly scoped lab directory
+      ansible.builtin.find:
+        paths: "{{ lab_dir }}"
+        file_type: file
+        recurse: true
+      register: found_files
+    - name: Report the number found
+      ansible.builtin.debug:
+        msg: "Found {{ found_files.matched }} files"

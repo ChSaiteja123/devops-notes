@@ -1,0 +1,13 @@
+# Example: Custom bridge subnet
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18100:80"
+    networks:
+      - learning
+networks:
+  learning:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

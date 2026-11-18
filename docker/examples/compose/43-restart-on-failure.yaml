@@ -1,0 +1,7 @@
+# Example: Bound restart attempts
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18122:80"
+    restart: "on-failure:3"

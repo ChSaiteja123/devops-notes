@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Lesson 8: Undo and recovery | DevOps Notes</title>
+    <meta name="description" content="Choose a safe recovery command for the state you are in." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a class="active" href="index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Git • Lesson 8 of 10</p>
+        <h1>Undo and recovery</h1>
+        <p>Choose a safe recovery command for the state you are in.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Concept</h2>
+            <p>Restore changes the working tree or index; reset moves a branch pointer; revert creates a new inverse commit. Inspect status and history before acting.</p>
+          </div>
+          <div class="section-block expert-box">
+            <h2>Expert lens</h2>
+            <p><code>reset</code> moves <code>HEAD</code> and may also change the index or working tree, while <code>revert</code> records an inverse change in a new commit. Choose based on whether history is shared and exactly which state should change.</p>
+            <p>As you practice, distinguish what the tool guarantees from what still depends on configuration, permissions, environment, and human review.</p>
+          </div>
+          <div class="section-block">
+            <h2>Example</h2>
+            <pre class="code-block">git restore --staged README.md
+git show HEAD
+git revert &lt;practice-commit&gt;</pre>
+          </div>
+          <div class="section-block">
+            <h2>Practice task</h2>
+            <p>On practice-only content, unstage one file and revert one commit. Keep unrelated work untouched.</p>
+          </div>
+          <div class="section-block">
+            <h2>Evidence and extension</h2>
+            <p>Capture the command or configuration you used, the observed result, and one failure you ruled out. Extend the exercise with a second valid input or a controlled failure in a local or isolated, authorized sandbox; avoid production and unplanned cloud spend.</p>
+          </div>
+          <div class="note-box"><strong>Checkpoint:</strong> Which command is safest for undoing a commit already shared with a team?</div>
+          <div class="section-block source-list">
+            <h2>Primary sources</h2>
+            <p>These official references provide the deeper specifications and operational guidance behind this lesson. Check version-specific pages before applying examples to a real environment.</p>
+            <ul>
+              <li><a href="https://git-scm.com/docs" target="_blank" rel="noopener noreferrer">Git documentation</a></li>
+              <li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">Pro Git (2nd edition, 2014)</a></li>
+              <li><a href="https://git-scm.com/docs/git-reset" target="_blank" rel="noopener noreferrer">git-reset reference</a></li>
+              <li><a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener noreferrer">git-rebase reference</a></li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a class="button ghost" href="lesson-07.html">← Previous lesson</a>
+            <a class="button primary" href="lesson-09.html">Next lesson →</a>
+          </div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Study loop</h3>
+          <ul class="tools-list">
+            <li>Read the concept</li>
+            <li>Type and run the example</li>
+            <li>Change one thing</li>
+            <li>Record result and errors</li>
+            <li>Commit your practice</li>
+          </ul>
+          <div class="section-block">
+            <h3>Safety</h3>
+            <p>Use a local lab and data you own. Review targets and permissions before any remote or cloud action.</p>
+            <a class="button ghost" href="index.html">All Git lessons</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Git • Lesson 8</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

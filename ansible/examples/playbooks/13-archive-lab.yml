@@ -1,0 +1,28 @@
+---
+- name: Archive only the Ansible learning lab
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Ensure the lab directory exists
+      ansible.builtin.file:
+        path: /tmp/devops-ansible-lab
+        state: directory
+        mode: "0750"
+
+    - name: Ensure the report directory exists
+      ansible.builtin.file:
+        path: /tmp/devops-ansible-lab/reports
+        state: directory
+        mode: "0750"
+
+    - name: Create a sample file to archive
+      ansible.builtin.copy:
+        content: "Ansible archive lesson sample.\n"
+        dest: /tmp/devops-ansible-lab/archive-sample.txt
+        mode: "0640"
+
+    - name: Create a compressed archive of the sample file
+      ansible.builtin.archive:
+        path: /tmp/devops-ansible-lab/archive-sample.txt
+        dest: /tmp/devops-ansible-lab/reports/learning-lab.tar.gz
+        format: gz

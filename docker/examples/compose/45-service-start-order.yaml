@@ -1,0 +1,12 @@
+# Example: Declare service start order
+services:
+  setup:
+    image: busybox:1.36.1
+    command: ["sh", "-c", "echo setup-complete"]
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18124:80"
+    depends_on:
+      setup:
+        condition: service_completed_successfully

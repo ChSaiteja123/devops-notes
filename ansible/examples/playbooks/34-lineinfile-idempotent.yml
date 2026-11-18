@@ -1,0 +1,14 @@
+---
+- name: Manage one idempotent config line
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Keep the learning setting present exactly once
+      ansible.builtin.lineinfile:
+        path: "{{ lab_dir }}/settings.ini"
+        regexp: '^mode='
+        line: mode=learning
+        create: true
+        mode: "0640"

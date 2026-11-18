@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sidecar-example
+  namespace: devops-learning
+  labels:
+    app.kubernetes.io/name: sidecar-example
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36.1
+      command:
+        - sh
+        - -c
+        - "while true; do date -u >> /var/log/app/activity.log; sleep 10; done"
+      volumeMounts:
+        - name: shared-logs
+          mountPath: /var/log/app
+    - name: log-reader
+      image: busybox:1.36.1
+      command:
+        - sh
+        - -c
+        - "touch /var/log/app/activity.log; tail -n+1 -F /var/log/app/activity.log"
+      volumeMounts:
+        - name: shared-logs
+          mountPath: /var/log/app
+          readOnly: true
+  volumes:
+    - name: shared-logs
+      emptyDir: {}

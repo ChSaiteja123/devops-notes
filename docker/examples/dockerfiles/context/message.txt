@@ -1,0 +1,1 @@
+A harmless shared Docker build-context file.

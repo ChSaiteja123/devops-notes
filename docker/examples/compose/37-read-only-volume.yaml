@@ -1,0 +1,10 @@
+# Example: Read-only anonymous volume
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18116:80"
+    volumes:
+      - type: volume
+        target: /usr/share/nginx/html
+        read_only: true

@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+    image: devops-django-learning:local
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-learning-only-not-for-production}
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+    ports:
+      - "127.0.0.1:8001:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

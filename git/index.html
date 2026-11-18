@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git: Beginner to Advanced | DevOps Notes</title>
+    <meta name="description" content="Learn Git through beginner, intermediate, and advanced exercises for commits, branches, collaboration, and recovery." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a class="active" href="index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Learning path 01</p>
+        <h1>Git: from your first commit to team workflows</h1>
+        <p>Practice locally first. Git commands below change only your local practice repository unless you explicitly add a remote and push.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>How a change moves through Git</h2>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 760 170" role="img" aria-label="Git change moves from working tree to staging area to commit to remote review">
+                <defs><marker id="git-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5aa9ff"/></marker></defs>
+                <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+                  <rect x="15" y="35" width="160" height="82" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/><text x="95" y="70" fill="#edf6ff" font-size="16">Working tree</text><text x="95" y="94" fill="#adc3d9" font-size="12">edit • git diff</text>
+                  <rect x="210" y="35" width="160" height="82" rx="14" fill="#182a45" stroke="#5aa9ff" stroke-width="2"/><text x="290" y="70" fill="#edf6ff" font-size="16">Staging area</text><text x="290" y="94" fill="#adc3d9" font-size="12">git add • review</text>
+                  <rect x="405" y="35" width="160" height="82" rx="14" fill="#182a45" stroke="#8b5cf6" stroke-width="2"/><text x="485" y="70" fill="#edf6ff" font-size="16">Commit</text><text x="485" y="94" fill="#adc3d9" font-size="12">local snapshot</text>
+                  <rect x="600" y="35" width="145" height="82" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/><text x="672" y="70" fill="#edf6ff" font-size="16">Remote</text><text x="672" y="94" fill="#adc3d9" font-size="12">push • review</text>
+                  <path d="M175 76 H205 M370 76 H400 M565 76 H595" stroke="#5aa9ff" stroke-width="3" marker-end="url(#git-arrow)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="section-block">
+            <h2>Beginner: make and inspect commits</h2>
+            <p>In a new practice folder, run:</p>
+            <pre class="code-block">git init -b main
+git status
+git add README.md
+git diff --staged
+git commit -m "Add project notes"
+git log --oneline</pre>
+            <p>Understand the working tree, staging area, commit, and repository. Use <code>git status</code> often.</p>
+          </div>
+          <div class="section-block">
+            <h2>Intermediate: branch and review</h2>
+            <pre class="code-block">git switch -c feature/add-health-check
+# make a small change
+git diff
+git add path/to/file
+git diff --staged
+git commit -m "Add health check"
+git switch main
+git merge --no-ff feature/add-health-check</pre>
+            <p>In a team, push the branch and open a pull request. Review the diff before merging.</p>
+          </div>
+          <div class="section-block">
+            <h2>Advanced: history and recovery</h2>
+            <pre class="code-block">git log --oneline --graph --all
+git show &lt;commit&gt;
+git restore --staged &lt;file&gt;
+git revert &lt;commit&gt;
+git fetch --prune</pre>
+            <div class="note-box">Use <code>git revert</code> to undo a shared commit safely. Do not force-push or rewrite shared history unless your team explicitly coordinates it. If a credential was committed, revoke it; deleting the file is not enough.</div>
+          </div>
+          <div class="section-block">
+            <h2>Practice and checkpoint</h2>
+            <ol class="checklist">
+              <li>Create three focused commits on a feature branch.</li>
+              <li>Cause and resolve a harmless text-file merge conflict.</li>
+              <li>Revert one practice commit and explain what changed.</li>
+              <li>Checkpoint: explain how to inspect a diff and recover without losing unrelated work.</li>
+            </ol>
+          </div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Command map</h3>
+          <ul class="tools-list"><li><code>status</code> — current state</li><li><code>diff</code> — inspect edits</li><li><code>add</code> — stage chosen edits</li><li><code>commit</code> — save a snapshot</li><li><code>switch</code> — move between branches</li><li><code>log</code> — inspect history</li></ul>
+          <div class="section-block"><h3>Move on when…</h3><p>You can create a branch, review a staged diff, commit, merge, and undo a practice change.</p><a class="button ghost" href="../docker/index.html">Next: Docker</a></div>
+        </aside>
+      </section>
+      <section class="card module-overview lesson-index">
+        <div class="section-title"><p class="eyebrow">10 focused lessons</p><h2>Git learning sequence</h2></div>
+        <ol class="lesson-list">
+            <li><a href="lesson-01.html">Lesson 1: Repositories and snapshots</a><span>Understand what a repository stores and how Git records project history.</span></li>
+            <li><a href="lesson-02.html">Lesson 2: Working tree and staging</a><span>Select exactly which changes belong in a commit.</span></li>
+            <li><a href="lesson-03.html">Lesson 3: Useful commits</a><span>Create small, understandable snapshots.</span></li>
+            <li><a href="lesson-04.html">Lesson 4: Branches and switching</a><span>Develop changes independently from the main line.</span></li>
+            <li><a href="lesson-05.html">Lesson 5: Merging and conflicts</a><span>Combine independent work and resolve overlapping edits.</span></li>
+            <li><a href="lesson-06.html">Lesson 6: Remote repositories and pull requests</a><span>Share a branch and request review.</span></li>
+            <li><a href="lesson-07.html">Lesson 7: Rebase and history</a><span>Understand linear history and safe replay of commits.</span></li>
+            <li><a href="lesson-08.html">Lesson 8: Undo and recovery</a><span>Choose a safe recovery command for the state you are in.</span></li>
+            <li><a href="lesson-09.html">Lesson 9: Tags and releases</a><span>Mark a reviewed point in history.</span></li>
+            <li><a href="lesson-10.html">Lesson 10: Ignore rules and safe collaboration</a><span>Keep generated files and sensitive local data out of commits.</span></li>
+        </ol>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Git learning path</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

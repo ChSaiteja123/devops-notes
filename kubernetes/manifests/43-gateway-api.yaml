@@ -1,0 +1,33 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: learning-gateway
+  namespace: devops-learning
+spec:
+  gatewayClassName: REPLACE_WITH_INSTALLED_GATEWAY_CLASS
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: learning-web-route
+  namespace: devops-learning
+spec:
+  parentRefs:
+    - name: learning-gateway
+  hostnames:
+    - learning.example.test
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: learning-web
+          port: 80

@@ -1,0 +1,14 @@
+---
+- name: Inspect installed service facts
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Gather service facts without changing service state
+      ansible.builtin.service_facts:
+    - name: Report selected discovered services
+      ansible.builtin.debug:
+        msg: "{{ item }}: {{ ansible_facts.services[item].state | default('state unavailable') }}"
+      loop: [cron.service, ssh.service, docker.service]
+      when: item in ansible_facts.services

@@ -1,0 +1,11 @@
+# Example: Named bridge network
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18087:80"
+    networks:
+      - learning
+networks:
+  learning:
+    driver: bridge

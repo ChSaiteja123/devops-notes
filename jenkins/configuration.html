@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configure Jenkins | DevOps Notes</title>
+    <meta name="description" content="Configure Jenkins pipelines, credentials, agents, and source control with safer defaults." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="../../index.html"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a><a href="../git/index.html">Git</a><a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a><a href="../ansible/index.html">Ansible</a>
+          <a class="active" href="index.html">Jenkins</a><a href="../kubernetes/index.html">Kubernetes</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Jenkins · configuration</p>
+        <h1>Configure pipelines with safe defaults</h1>
+        <p>Keep pipeline logic versioned with the application, isolate execution from the controller, and make access to secrets and deployment targets explicit.</p>
+      </section>
+      <section class="cards-grid two-col">
+        <article class="info-card">
+          <p class="eyebrow">Pipeline as code</p>
+          <h2>Use a reviewed Jenkinsfile</h2>
+          <p>Store a declarative pipeline in the repository and configure a Pipeline or Multibranch Pipeline job to load it from source control.</p>
+          <p><a href="examples/Jenkinsfile">Open the starter Jenkinsfile</a></p>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Credentials</p>
+          <h2>Keep secrets out of Git</h2>
+          <p>Use Jenkins Credentials with the narrowest suitable scope. Grant credentials only to trusted jobs, rotate them, and avoid printing secret values in logs.</p>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Agents</p>
+          <h2>Run builds away from the controller</h2>
+          <p>Use isolated, disposable agents with only the tools and permissions a job needs. Avoid running untrusted pull-request code with privileged credentials.</p>
+          <p>The included pipeline expects a Linux agent labeled <code>python</code> with Python 3 and Git installed. The local Compose example creates only a controller, so configure an agent before running that pipeline.</p>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Delivery</p>
+          <h2>Protect deployment stages</h2>
+          <p>Separate validation from release. Require appropriate review and approval, use least-privilege deploy identities, and retain a tested rollback path.</p>
+        </article>
+      </section>
+      <section class="card module-overview">
+        <div class="section-title"><p class="eyebrow">Recommended sequence</p><h2>Configure one step at a time</h2></div>
+        <ol class="checklist">
+          <li>Complete the first-run wizard and install only required, maintained plugins.</li>
+          <li>Connect a repository using a managed credential or a scoped deploy key.</li>
+          <li>Create a pipeline job that loads the repository's Jenkinsfile.</li>
+          <li>Configure an isolated Linux agent labeled <code>python</code> with Python 3 and Git; run validation and tests there.</li>
+          <li>Add publishing or deployment only after permissions and approvals are reviewed.</li>
+        </ol>
+      </section>
+      <div class="note-box">Do not treat AI-generated pipeline code as trusted. Review every command and permission, test changes on a disposable agent, and never let untrusted input choose arbitrary deployment targets.</div>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>Jenkins configuration guide</span><a href="installation.html">← Installation</a></div></footer>
+  </body>
+</html>

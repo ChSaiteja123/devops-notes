@@ -1,0 +1,6 @@
+# Keep local unencrypted vault input and vault passwords out of Git.
+vault/secret-vars.yml
+vault/vault-password.txt
+
+# Local Ansible-generated files.
+*.retry

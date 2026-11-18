@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux & Shell Notes</title>
+    <meta name="description" content="Linux, shell scripting, permissions, process management, networking, and troubleshooting notes for DevOps learners." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div>
+            <div class="eyebrow">Knowledge Base</div>
+            <strong>DevOps Notes</strong>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a class="active" href="index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a href="../gitops/index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Learning path 02</p>
+        <h1>Linux: learn the operating system from the terminal</h1>
+        <p>Progress from navigating files and permissions to troubleshooting services, processes, storage, and network behavior. Practice in a local Linux or WSL environment.</p>
+      </section>
+
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>Core concepts</h2>
+            <ul class="checklist">
+              <li>Linux has a kernel, shell, system libraries, services, filesystems, and user space tools.</li>
+              <li>Key directories: /etc for configuration, /var for variable data, /home for users, /opt for optional software, /tmp for temporary data, /proc and /sys for kernel data.</li>
+              <li>Filesystem formats include ext4, XFS, btrfs, overlayfs, and tmpfs, depending on the workload and storage backend.</li>
+              <li>Systemd controls services and boot order with unit files such as nginx.service and sshd.service.</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h2>Beginner to advanced progression</h2>
+            <div class="command-table">
+              <table>
+                <thead><tr><th>Level</th><th>Practice</th><th>Checkpoint</th></tr></thead>
+                <tbody>
+                  <tr><td>Beginner</td><td>Paths, files, shell navigation, pipes, users, and permissions.</td><td>Find a file, inspect ownership, and explain its mode.</td></tr>
+                  <tr><td>Intermediate</td><td>Processes, services, logs, packages, disk and network inspection.</td><td>Use logs and process state to diagnose a stopped local service.</td></tr>
+                  <tr><td>Advanced</td><td>Bash safety, system resource pressure, signals, and repeatable runbooks.</td><td>Write a script that validates inputs and reports failures clearly.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Essential Linux commands</h2>
+            <div class="command-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>ls -l</td><td>List files with permissions, owners, sizes, and timestamps.</td></tr>
+                  <tr><td>find / -name "*.log" 2>/dev/null</td><td>Search for log files while suppressing permission errors.</td></tr>
+                  <tr><td>grep -R "error" /var/log 2>/dev/null | tail -n 50</td><td>Inspect recent log errors in system logs.</td></tr>
+                  <tr><td>chmod 750 script.sh</td><td>Set read/write/execute permissions in a standard ownership model.</td></tr>
+                  <tr><td>systemctl status nginx</td><td>Review a service’s run state and recent events.</td></tr>
+                  <tr><td>journalctl -u nginx -f</td><td>Follow service logs in real time.</td></tr>
+                  <tr><td>ss -tulpn | grep 80</td><td>Inspect port listeners and sockets.</td></tr>
+                  <tr><td>df -h && du -sh /var/*</td><td>Check disk usage and storage impact.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2>Permissions and ownership</h2>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 500 180" role="img" aria-label="Linux permissions diagram">
+                <rect x="40" y="35" width="130" height="100" rx="18" fill="#182a45" stroke="#4ecdc4" />
+                <text x="105" y="72" text-anchor="middle" fill="#edf6ff" font-size="17">Owner</text>
+                <text x="105" y="98" text-anchor="middle" fill="#adc3d9" font-size="15">rw-</text>
+
+                <rect x="185" y="35" width="130" height="100" rx="18" fill="#182a45" stroke="#5aa9ff" />
+                <text x="250" y="72" text-anchor="middle" fill="#edf6ff" font-size="17">Group</text>
+                <text x="250" y="98" text-anchor="middle" fill="#adc3d9" font-size="15">r--</text>
+
+                <rect x="330" y="35" width="130" height="100" rx="18" fill="#182a45" stroke="#8b5cf6" />
+                <text x="395" y="72" text-anchor="middle" fill="#edf6ff" font-size="17">Others</text>
+                <text x="395" y="98" text-anchor="middle" fill="#adc3d9" font-size="15">---</text>
+
+                <text x="250" y="155" text-anchor="middle" fill="#8ee7df" font-size="16">chmod 740 file.txt</text>
+              </svg>
+            </div>
+            <pre class="code-block"># Permission examples
+chmod 700 secret.sh      # owner only
+chmod 750 deploy.sh      # owner rwx, group r-x
+chmod 644 config.yaml    # read/write for owner, read for group and others
+chown appuser:appgroup app.log
+</pre>
+          </div>
+
+          <div class="section-block">
+            <h2>Shell scripting essentials</h2>
+            <pre class="code-block">#!/usr/bin/env bash
+set -euo pipefail
+
+if [ ! -d "/var/www/app" ]; then
+  mkdir -p /var/www/app
+fi
+
+for file in /var/log/*.log; do
+  echo "Processing $file"
+  tail -n 20 "$file" &gt;&gt; /var/log/combined.log
+ done
+
+ echo "Script completed successfully"
+</pre>
+            <div class="note-box">Use set -euo pipefail to stop on errors, treat unset variables as errors, and preserve pipeline failure handling.</div>
+          </div>
+
+          <div class="section-block">
+            <h2>Practice labs</h2>
+            <ol class="checklist">
+              <li>Create a temporary directory, add a file, and inspect its permissions with <code>ls -l</code>.</li>
+              <li>Use <code>grep</code> and <code>tail</code> on a sample log file you create yourself.</li>
+              <li>Inspect a local process and listening port; do not terminate processes you do not own.</li>
+              <li>Checkpoint: explain how you would gather evidence before restarting a failing service.</li>
+              <li>Practice the <a href="examples/README.md">31 standalone shell scripting examples</a> in Linux or WSL.</li>
+            </ol>
+          </div>
+        </div>
+
+        <aside class="sidebar-panel">
+          <h3>Checklist</h3>
+          <ul class="tools-list">
+            <li>Understand the Linux directory tree</li>
+            <li>Know common admin commands</li>
+            <li>Practice permission commands</li>
+            <li>Learn process and service management</li>
+            <li>Master log analysis and troubleshooting</li>
+            <li>Build small Bash automation scripts</li>
+          </ul>
+
+          <div class="section-block">
+            <h3>Common tools</h3>
+            <ul class="tools-list">
+              <li>grep, sed, awk</li>
+              <li>find, locate, xargs</li>
+              <li>top, htop, iostat</li>
+              <li>ss, ip, traceroute</li>
+              <li>tar, rsync, scp</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+      <section class="card module-overview lesson-index">
+        <div class="section-title"><p class="eyebrow">10 focused lessons</p><h2>Linux learning sequence</h2></div>
+        <ol class="lesson-list">
+            <li><a href="lesson-01.html">Lesson 1: Linux system layers</a><span>Build a mental model of the kernel, user space, shell, processes, and files.</span></li>
+            <li><a href="lesson-02.html">Lesson 2: Filesystem navigation</a><span>Navigate directories and understand common filesystem locations.</span></li>
+            <li><a href="lesson-03.html">Lesson 3: Shell pipes and text tools</a><span>Connect commands and inspect text without changing source files.</span></li>
+            <li><a href="lesson-04.html">Lesson 4: Permissions and ownership</a><span>Reason about owner, group, and other access.</span></li>
+            <li><a href="lesson-05.html">Lesson 5: Users and processes</a><span>Inspect process ownership and resource usage.</span></li>
+            <li><a href="lesson-06.html">Lesson 6: Services and systemd</a><span>Inspect service status and unit configuration.</span></li>
+            <li><a href="lesson-07.html">Lesson 7: Logs and journal</a><span>Find relevant events and narrow troubleshooting scope.</span></li>
+            <li><a href="lesson-08.html">Lesson 8: Networking basics</a><span>Inspect interfaces, routes, name resolution, and listeners.</span></li>
+            <li><a href="lesson-09.html">Lesson 9: Storage and disk pressure</a><span>Measure filesystem capacity and locate large directories safely.</span></li>
+            <li><a href="lesson-10.html">Lesson 10: Safe shell scripts and troubleshooting</a><span>Write predictable scripts and gather evidence before changes.</span></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <span>Linux & Shell Notes</span>
+        <span>For DevOps and SRE learning</span>
+      </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+  </body>
+</html>

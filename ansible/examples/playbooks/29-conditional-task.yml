@@ -1,0 +1,12 @@
+---
+- name: Gate a task with a boolean variable
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+    enable_demo_task: false
+  tasks:
+    - name: Show an optional message only when enabled
+      ansible.builtin.debug:
+        msg: Optional local task enabled.
+      when: enable_demo_task | default(false) | bool

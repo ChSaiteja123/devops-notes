@@ -1,0 +1,8 @@
+# Example: CPU and memory limits
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18091:80"
+    mem_limit: 128m
+    cpus: 0.50

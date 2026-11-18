@@ -1,0 +1,7 @@
+# Example: Override the service command
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18101:80"
+    command: ["nginx", "-g", "daemon off;"]

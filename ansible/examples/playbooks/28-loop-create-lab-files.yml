@@ -1,0 +1,13 @@
+---
+- name: Create markers with a loop
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Create three files inside the lab directory
+      ansible.builtin.copy:
+        content: "{{ item }}\n"
+        dest: "{{ lab_dir }}/{{ item }}.txt"
+        mode: "0640"
+      loop: [first, second, third]

@@ -1,0 +1,16 @@
+---
+- name: Extract the practice archive into a separate lab directory
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Ensure the extraction destination exists
+      ansible.builtin.file:
+        path: /tmp/devops-ansible-lab/extracted
+        state: directory
+        mode: "0750"
+
+    - name: Extract the archive created by the archive lesson
+      ansible.builtin.unarchive:
+        src: /tmp/devops-ansible-lab/reports/learning-lab.tar.gz
+        dest: /tmp/devops-ansible-lab/extracted
+        remote_src: true

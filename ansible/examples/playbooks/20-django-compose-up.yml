@@ -1,0 +1,11 @@
+---
+- name: Start the local Django learning service
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Build and start Django Compose project
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}/../../../docker/services/django"
+        state: present
+        wait: true
+        wait_timeout: 90

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitOps: Beginner to Advanced | DevOps Notes</title>
+    <meta name="description" content="Learn GitOps principles, Argo CD, Kubernetes desired state, CI promotion, safe rollback, and cluster operations." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <div class="brand"><div class="brand-mark">D</div><div><div class="eyebrow">Knowledge Base</div><strong>DevOps Notes</strong></div></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="../../index.html">Home</a>
+          <a href="../git/index.html">Git</a>
+          <a href="../linux/index.html">Linux</a>
+          <a href="../docker/index.html">Docker</a>
+          <a href="../terraform/index.html">Terraform</a>
+          <a href="../ansible/index.html">Ansible</a>
+          <a href="../cloud/index.html">Cloud</a>
+          <a href="../kubernetes/index.html">Kubernetes</a>
+          <a class="active" href="index.html">GitOps</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="page-header">
+        <p class="eyebrow accent">Learning path 08</p>
+        <h1>GitOps: deploy and operate from version-controlled intent</h1>
+        <p>Learn a local-first path from declarative Kubernetes configuration to Argo CD reconciliation, reviewed promotions, operational checks, and recovery. EKS is optional; do not provision cloud resources until you have a budget, approval, and teardown plan.</p>
+      </section>
+      <section class="content-grid">
+        <div class="content-panel">
+          <div class="section-block">
+            <h2>How the GitOps loop works</h2>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 760 260" role="img" aria-label="GitOps flow from application build through reviewed deployment configuration to cluster reconciliation">
+                <defs><marker id="gitops-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5aa9ff"/></marker></defs>
+                <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+                  <rect x="18" y="35" width="160" height="76" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/>
+                  <text x="98" y="66" fill="#edf6ff" font-size="16">App source</text>
+                  <text x="98" y="90" fill="#adc3d9" font-size="12">test • build • scan</text>
+                  <rect x="215" y="35" width="160" height="76" rx="14" fill="#182a45" stroke="#5aa9ff" stroke-width="2"/>
+                  <text x="295" y="66" fill="#edf6ff" font-size="16">Image registry</text>
+                  <text x="295" y="90" fill="#adc3d9" font-size="12">immutable artifact</text>
+                  <rect x="412" y="35" width="160" height="76" rx="14" fill="#182a45" stroke="#8b5cf6" stroke-width="2"/>
+                  <text x="492" y="66" fill="#edf6ff" font-size="16">GitOps repo</text>
+                  <text x="492" y="90" fill="#adc3d9" font-size="12">reviewed desired state</text>
+                  <rect x="600" y="150" width="145" height="76" rx="14" fill="#182a45" stroke="#4ecdc4" stroke-width="2"/>
+                  <text x="672" y="181" fill="#edf6ff" font-size="16">Cluster</text>
+                  <text x="672" y="205" fill="#adc3d9" font-size="12">observed state</text>
+                  <rect x="400" y="150" width="160" height="76" rx="14" fill="#182a45" stroke="#5aa9ff" stroke-width="2"/>
+                  <text x="480" y="181" fill="#edf6ff" font-size="16">Argo CD</text>
+                  <text x="480" y="205" fill="#adc3d9" font-size="12">reconcile • report</text>
+                  <path d="M178 73 H210 M375 73 H407 M492 111 V145 M560 188 H595" stroke="#5aa9ff" stroke-width="3" marker-end="url(#gitops-arrow)"/>
+                  <path d="M600 215 C520 250 430 245 430 230" fill="none" stroke="#4ecdc4" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#gitops-arrow)"/>
+                </g>
+              </svg>
+            </div>
+            <p>CI creates and tests an artifact; a reviewed Git change selects the artifact and describes deployment intent. A controller observes that intent and reconciles the cluster. Health and runtime signals still need separate verification.</p>
+          </div>
+          <div class="section-block">
+            <h2>Beginner: inspect desired state</h2>
+            <p>Start with the included sample manifests and the project README. Render configuration without changing a cluster:</p>
+            <pre class="code-block">kubectl kustomize 01-gitops-eks-platform/k8s/base
+git diff -- 01-gitops-eks-platform/k8s/</pre>
+            <p>Identify the image, replicas, probes, service, namespace, and environment-specific settings. Never commit credentials or real secret values.</p>
+          </div>
+          <div class="section-block">
+            <h2>Intermediate: trace a reviewed release</h2>
+            <ol class="checklist">
+              <li>CI tests, scans, and builds an image identified by an immutable commit reference.</li>
+              <li>A reviewed configuration change promotes that image into the dev environment.</li>
+              <li>Argo CD reports sync and health separately; inspect the diff before enabling automated sync or pruning.</li>
+              <li>Promote the same artifact through staging and production with environment-appropriate approvals.</li>
+            </ol>
+          </div>
+          <div class="section-block">
+            <h2>Advanced: operations and recovery</h2>
+            <p>Practice a failed sync in a disposable local cluster, inspect controller events and application health, and recover with a reviewed revert. Test rollout status, service reachability, alerts, and rollback assumptions independently; reverting YAML cannot undo every data migration.</p>
+          </div>
+          <div class="note-box"><strong>Safety:</strong> Argo CD can write to every destination granted to it. Scope repository allowlists, projects, namespaces, and service-account permissions. EKS and related networking, storage, and load balancers can incur ongoing charges.</div>
+        </div>
+        <aside class="sidebar-panel">
+          <h3>Build order</h3>
+          <ul class="tools-list">
+            <li>Git and reviewed changes</li>
+            <li>Kubernetes manifests</li>
+            <li>CI-built immutable images</li>
+            <li>Argo CD reconciliation</li>
+            <li>Health checks and rollback</li>
+          </ul>
+          <div class="section-block">
+            <h3>Related project</h3>
+            <p>Use the GitOps EKS platform guide for the integrated Terraform, CI, Argo CD, and observability capstone.</p>
+            <a class="button ghost" href="../../01-gitops-eks-platform/README.md">Open platform project README</a>
+          </div>
+          <div class="section-block">
+            <h3>Move on when…</h3>
+            <p>You can explain the reconciliation loop, review rendered manifests, distinguish sync from health, and describe a safe revert-based recovery.</p>
+          </div>
+        </aside>
+      </section>
+      <section class="card module-overview lesson-index">
+        <div class="section-title"><p class="eyebrow">10 focused lessons</p><h2>GitOps learning sequence</h2></div>
+        <ol class="lesson-list">
+            <li><a href="lesson-01.html">Lesson 1: GitOps principles and control loops</a><span>Understand declarative desired state, versioned change, and continuous reconciliation.</span></li>
+            <li><a href="lesson-02.html">Lesson 2: Repository layout and ownership</a><span>Choose clear boundaries for application source, infrastructure, and deployment configuration.</span></li>
+            <li><a href="lesson-03.html">Lesson 3: Declarative Kubernetes configuration</a><span>Describe the complete intended workload state in reviewable manifests.</span></li>
+            <li><a href="lesson-04.html">Lesson 4: Argo CD application model</a><span>Connect an Argo CD Application to a repository path and destination.</span></li>
+            <li><a href="lesson-05.html">Lesson 5: Sync, health, and drift</a><span>Interpret synchronization status, health, and reconciliation behavior.</span></li>
+            <li><a href="lesson-06.html">Lesson 6: Kustomize and Helm releases</a><span>Render and review environment-specific configuration before reconciliation.</span></li>
+            <li><a href="lesson-07.html">Lesson 7: CI builds and GitOps promotion</a><span>Separate artifact creation from deployment-state changes.</span></li>
+            <li><a href="lesson-08.html">Lesson 8: Access, secrets, and supply-chain security</a><span>Limit controller permissions and keep credentials out of Git.</span></li>
+            <li><a href="lesson-09.html">Lesson 9: Rollouts, rollback, and recovery</a><span>Recover through a reviewed source change and understand controller behavior.</span></li>
+            <li><a href="lesson-10.html">Lesson 10: Multi-environment operations and observability</a><span>Promote changes safely and connect deployment state to runtime evidence.</span></li>
+        </ol>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><span>GitOps learning path</span><a href="../../index.html">Back to roadmap</a></div></footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>

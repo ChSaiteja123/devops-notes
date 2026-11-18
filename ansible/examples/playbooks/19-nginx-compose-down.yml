@@ -1,0 +1,9 @@
+---
+- name: Stop the local Nginx learning service
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Stop and remove Nginx Compose project containers and network
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}/../../../docker/services/nginx"
+        state: absent

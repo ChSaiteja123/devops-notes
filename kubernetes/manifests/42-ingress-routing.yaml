@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: learning-multi-route
+  namespace: devops-learning
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: web.learning.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: learning-web
+                port:
+                  number: 80
+    - host: api.learning.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: learning-api
+                port:
+                  number: 8080

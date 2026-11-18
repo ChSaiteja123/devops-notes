@@ -1,0 +1,18 @@
+---
+- name: Read-only local package audit
+  hosts: local
+  become: false
+  gather_facts: false
+  tasks:
+    - name: Gather installed package facts
+      ansible.builtin.package_facts:
+        manager: auto
+
+    - name: Report selected packages when installed
+      ansible.builtin.debug:
+        msg: "{{ item }} is installed"
+      loop:
+        - curl
+        - git
+        - python3
+      when: item in ansible_facts.packages

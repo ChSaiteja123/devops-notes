@@ -1,0 +1,11 @@
+---
+- name: Start the local disposable Redis service
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Start Redis Compose project and wait for health
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}/../../../docker/services/redis"
+        state: present
+        wait: true
+        wait_timeout: 60

@@ -1,0 +1,19 @@
+---
+- name: Set explicit local permissions
+  hosts: local
+  gather_facts: false
+  vars:
+    lab_dir: /tmp/devops-ansible-lab
+  tasks:
+    - name: Ensure the scoped directory exists
+      ansible.builtin.file:
+        path: "{{ lab_dir }}/permissions"
+        state: directory
+        mode: "0750"
+    - name: Create a marker with explicit permissions
+      ansible.builtin.file:
+        path: "{{ lab_dir }}/permissions/marker.txt"
+        state: touch
+        mode: "0640"
+        modification_time: preserve
+        access_time: preserve

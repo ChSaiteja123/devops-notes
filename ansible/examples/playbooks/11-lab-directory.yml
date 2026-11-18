@@ -1,0 +1,10 @@
+---
+- name: Ensure a reports directory exists inside the learning lab
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Create the reports directory
+      ansible.builtin.file:
+        path: /tmp/devops-ansible-lab/reports
+        state: directory
+        mode: "0750"

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitops-demo-web
+  namespace: gitops-demo
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: gitops-demo-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: learning-web-https
+  namespace: devops-learning
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - learning.example.test
+      secretName: learning-web-tls
+  rules:
+    - host: learning.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: learning-web
+                port:
+                  number: 80

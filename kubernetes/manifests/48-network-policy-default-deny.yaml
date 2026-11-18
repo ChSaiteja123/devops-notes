@@ -1,0 +1,10 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-learning-namespace
+  namespace: devops-learning
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress

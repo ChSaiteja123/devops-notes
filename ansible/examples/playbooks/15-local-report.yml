@@ -1,0 +1,19 @@
+---
+- name: Write a short report into the local learning lab
+  hosts: local
+  gather_facts: true
+  tasks:
+    - name: Ensure the reports directory exists
+      ansible.builtin.file:
+        path: /tmp/devops-ansible-lab/reports
+        state: directory
+        mode: "0750"
+
+    - name: Write a report using selected host facts
+      ansible.builtin.copy:
+        content: |
+          Learning host report
+          Hostname: {{ ansible_facts.hostname }}
+          Distribution: {{ ansible_facts.distribution | default('unknown') }}
+        dest: /tmp/devops-ansible-lab/reports/host.txt
+        mode: "0640"

@@ -1,0 +1,7 @@
+# Example: Restart policy
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18085:80"
+    restart: unless-stopped

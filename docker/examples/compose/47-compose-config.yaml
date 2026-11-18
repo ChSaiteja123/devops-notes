@@ -1,0 +1,12 @@
+# Example: Non-sensitive Compose config object
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18126:80"
+    configs:
+      - source: learning_page
+        target: /usr/share/nginx/html/index.html
+configs:
+  learning_page:
+    file: ./assets/index.html

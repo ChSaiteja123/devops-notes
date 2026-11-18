@@ -1,0 +1,7 @@
+# Example: Init process
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18093:80"
+    init: true

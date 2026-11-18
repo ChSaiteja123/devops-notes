@@ -1,0 +1,7 @@
+# Example: Disposable Redis cache
+services:
+  cache:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:18127:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]

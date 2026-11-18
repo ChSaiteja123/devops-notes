@@ -1,0 +1,10 @@
+# Example: Named volume
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:18088:80"
+    volumes:
+      - web-content:/usr/share/nginx/html
+volumes:
+  web-content:

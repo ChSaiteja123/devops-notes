@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: learning-alert-rules
+  namespace: devops-learning
+data:
+  alerts.yaml: |
+    groups:
+      - name: learning-workload
+        rules:
+          - alert: TargetUnavailable
+            expr: up == 0
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: "A Prometheus scrape target is unavailable"
+              description: "Check target health, service discovery, and network access."

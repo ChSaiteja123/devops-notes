@@ -1,0 +1,6 @@
+# Example: Run a small Python expression
+FROM python:3.12-slim
+LABEL org.example.learning-example="19-python-base"
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+CMD ["python", "-c", "print('Python example')"]
